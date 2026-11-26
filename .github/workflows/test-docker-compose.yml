@@ -13,6 +13,14 @@ jobs:
   test-docker-compose:
     runs-on: self-hosted
     timeout-minutes: 10
+    env:
+      PROJECT_NAME: "Full Stack FastAPI Project"
+      SECRET_KEY: ci-only-secret-key
+      FIRST_SUPERUSER: admin@example.com
+      FIRST_SUPERUSER_PASSWORD: ci-only-admin-password
+      POSTGRES_PASSWORD: ci_only_pg_password
+      SMTP_HOST: localhost
+      EMAILS_FROM_EMAIL: info@example.com
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
